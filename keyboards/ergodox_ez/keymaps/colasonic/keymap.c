@@ -23,6 +23,7 @@ enum custom_keycodes {
   ST_MACRO_15,
   ST_MACRO_16,
   ST_MACRO_17,
+  INS_F12,
   SELALL_A,
   LLOCK,
 };
@@ -84,9 +85,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 ),
 
   [2] = LAYOUT_ergodox_pretty(
-  ST_MACRO_13, KC_F1, KC_F2, KC_F3, KC_F4, KC_F5, KC_NO, KC_NO, KC_F6, KC_F7, KC_F8, KC_F9, KC_F10, KC_F11,
+  ST_MACRO_13, KC_F1, KC_F2, KC_F3, KC_F4, KC_F5, KC_F12, KC_NO, KC_F6, KC_F7, KC_F8, KC_F9, KC_F10, KC_F11,
   _______, _______, LALT(KC_W), ST_MACRO_4, ST_MACRO_10, KC_LBRC, KC_NO, KC_NO, KC_RBRC, KC_INS, KC_UP, _______, KC_SCRL, KC_MUTE,
-  KC_F12, LCTL(KC_F1), LCTL(LSFT(KC_R)), LCTL(KC_S), LCTL(KC_F3), LCTL(KC_F5), KC_RPRN, KC_LEFT, KC_DOWN, KC_RGHT, _______, KC_VOLU,
+  INS_F12, LCTL(KC_F1), LCTL(LSFT(KC_R)), LCTL(KC_S), LCTL(KC_F3), LCTL(KC_F5), KC_RPRN, KC_LEFT, KC_DOWN, KC_RGHT, _______, KC_VOLU,
   TO(0), LALT(LSFT(KC_R)), ST_MACRO_5, ST_MACRO_6, ST_MACRO_9, LALT(KC_2), KC_NO, KC_NO, _______, _______, _______, _______, _______, KC_VOLD,
   KC_NO, KC_NO, _______, _______, LALT(LCTL(KC_END)), KC_NO, KC_NO, KC_NO, _______, _______,
   _______, _______, KC_EQL, _______,
@@ -112,7 +113,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   KC_NO, KC_NO, KC_LCTL, KC_LALT, KC_LALT, KC_NO, KC_NO, KC_NO, KC_PGUP, KC_PGDN,
   KC_LCTL, KC_LALT, _______, KC_RCTL,
   ST_MACRO_16, KC_LBRC,
-  KC_LBRC, KC_RBRC, ST_MACRO_17, KC_DEL, KC_SPACE, KC_ENT
+  LSG(KC_LEFT), LSG(KC_RGHT), ST_MACRO_17, KC_DEL, KC_SPACE, KC_ENT
 ),
 };
 
@@ -240,6 +241,15 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         register_code(KC_CAPS);
         tap_code(KC_2);
         unregister_code(KC_CAPS);
+    }
+    break;
+    case INS_F12: // Insert+F12 hotkey: hold both while the key is held
+    if (record->event.pressed) {
+        register_code(KC_INS);
+        register_code(KC_F12);
+    } else {
+        unregister_code(KC_F12);
+        unregister_code(KC_INS);
     }
     break;
   }
