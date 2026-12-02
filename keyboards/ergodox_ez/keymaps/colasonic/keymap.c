@@ -97,13 +97,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
   [3] = LAYOUT_ergodox_pretty(
   _______, _______, _______, _______, _______, _______, KC_NO, KC_NO, _______, _______, _______, _______, _______, _______,
-  _______, LCTL(KC_Q), _______, TD(KC_UP_CTL), _______, _______, KC_NO, KC_NO, _______, KC_MS_WH_UP, KC_MS_UP, KC_MS_WH_DOWN, _______, _______,
-  _______, LALT(KC_1), TD(KC_LEFT_CTL), TD(KC_DOWN_CTL), TD(KC_RGHT_CTL), _______, _______, KC_MS_LEFT, KC_MS_DOWN, KC_MS_RIGHT, _______, _______,
+  _______, LCTL(KC_Q), _______, TD(KC_UP_CTL), _______, _______, KC_NO, KC_NO, _______, MS_WHLU, MS_UP, MS_WHLD, _______, _______,
+  _______, LALT(KC_1), TD(KC_LEFT_CTL), TD(KC_DOWN_CTL), TD(KC_RGHT_CTL), _______, _______, MS_LEFT, MS_DOWN, MS_RGHT, _______, _______,
   TO(0), KC_LSFT, _______, _______, LALT(KC_DOWN), ST_MACRO_9, KC_NO, KC_NO, _______, _______, _______, _______, _______, _______,
   KC_NO, KC_NO, _______, _______, LLOCK, KC_NO, KC_NO, KC_NO, KC_PGUP, KC_PGDN,
   _______, _______, _______, _______,
   KC_HOME, _______,
-  _______, LLOCK, TD(END_CTL), _______, KC_MS_BTN1, KC_MS_BTN2
+  _______, LLOCK, TD(END_CTL), _______, MS_BTN1, MS_BTN2
 ),
   [4] = LAYOUT_ergodox_pretty(
   QK_GESC, KC_1, KC_2, KC_3, KC_4, KC_5, KC_NO, KC_NO, KC_6, KC_7, KC_8, KC_9, KC_0, KC_MINS,
